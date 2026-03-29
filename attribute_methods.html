@@ -1,0 +1,97 @@
+<html>
+<head>
+<!--
+<script src="jquery/code.jquery.com_jquery-4.0.0.min.js"></script>
+-->
+<script src="https://code.jquery.com/jquery-3.7.1.min.js"></script>
+</head>
+<body>
+<h1 id="h1">header 1</h1>
+<h2 class="h2">header 2</h2>
+<h3>header 3</h3>
+<div id="d1">
+    <p>Paragraph 1</p>
+    <span>
+        <p>Paragraph 2</p>
+    </span>
+</div>
+<div id="d2">
+    <p>Paragraph 1</p>
+    <span>
+        <p>Paragraph 2</p>
+    </span>
+</div>
+<div id="d3">
+    <p>grand father</p>
+    <span>
+        <p>father</p>
+        <span>
+            <p>child</p>
+        </span>
+    </span>
+    <p>uncle</p>
+</div>
+<div id="d4">
+<ul>
+   <li>cse</li>
+   <li>ece</li>
+   <li>civil</li>
+   <li>mech</li>
+   <li>chem</li>
+</ul>
+</div>
+<input type="text" placeholder="enter your name" id="name">
+<button onclick="showvalue()">Show</button>
+<a href="https://www.google.com">GOOGLE</a>
+<a href="https://www.youtube.com">youtube</a>
+<img id="img1" src="/home/user/Pictures/Screenshots/handrise1.png">
+<button onclick="changeimage()">click here to change the image</button>
+<br>
+<br>
+<input type="text" id="txt" disabled>
+<button onclick="enableBox()">click here to Enable</button>
+<input type="checkbox" id="chk">
+<button onclick="disableChk()">Disable</button>
+<button onclick="enableChk()">Enable</button>
+<div id="me">
+    <iframe
+   src="/home/user/Pictures/Screenshots/Screenshot from 2025-12-23 15-37-38.png">
+   <h3>join in discussion</h3>
+</iframe>
+</div>
+<button id="fadein">fadein</button>
+<button id="fadeout">fadeout</button>
+<button id="toggle">toggle</button>
+<br>
+<div style="width:120px;height:120px;background:red;" id="box"></div>
+<br>
+<button id="ml">moveleft</button>
+<button id="mr">moveright</button>
+<button id="ma">move around</button>
+<script>
+//attributr methods
+//attr()
+function changeimage()
+{
+    $('#img1').attr('src','/home/user/Pictures/Screenshots/handrise2.png')
+}
+//removeatr()
+function enableBox(){
+    $("#txt").removeAttr("disabled");
+}
+//prop(properties like checked ,disabled,enabled)
+function disableChk(){
+    $("#chk").prop("disabled", true);
+}
+
+function enableChk(){
+    $("#chk").prop("disabled", false);
+}
+//val retriving value
+function showvalue()
+{
+    var name=$('#name').val()
+    alert(name)
+}
+</script>
+</body>

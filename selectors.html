@@ -1,0 +1,27 @@
+<html>
+<head>
+    <script src="https://code.jquery.com/jquery-3.7.1.min.js"></script>
+</head>
+<body>
+    <div id="d1">
+        <p id="gd">grand father</p>
+        <span>
+            <p id="f">father</p>
+            <span>
+                <p id="c">child</p>
+            </span>
+        </span>
+        <p id="un">uncle</p>
+    </div>
+<script>
+//selects all childrens
+//$("#d1").css("color","red");
+//selects direct children
+//$("#d1 > p").css("color","blue")
+//immediate next sibling
+//$("#gd +p").css("color","green")
+//all siblings after the element
+$("#gd ~ p").css("color","orange")
+</script>
+</body>
+</html>

@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+ <meta charset="UTF-8" />
+ <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+ <title>InventoryPro - Landing Page</title>
+ <script src="https://code.jquery.com/jquery-3.7.1.min.js"></script>
+</head>
+<body>
+    <h1 id="h1">header 1</h1>
+    <h2 class="h2">header 2</h2>
+    <h3>header 3</h3>
+    <div id="d1">
+        <p>Paragraph 1</p>
+        <span>
+            <p>Paragraph 2</p>
+        </span>
+    </div>
+    <div id="d2">
+        <p>Paragraph 1</p>
+        <span>
+            <p>Paragraph 2</p>
+        </span>
+    </div>
+    <div id="d3">
+        <p>grand father</p>
+        <span>
+            <p>father</p>
+            <span>
+                <p id="c">child</p>
+                <button id="btn">click here for parent of child</button>
+            </span>
+        </span>
+        <p>uncle</p>
+    </div>
+    <div id="grandparent">
+        Grandparent
+        <div id="parent">
+            Parent
+            <div id="child">
+                Child
+            </div>
+        </div>
+    </div>
+    <br>
+
+<button id="btn1">parent()</button>
+<button id="btn2">parents()</button>
+<button id="btn3">parentsUntil()</button>
+<button id="ch1">children()</button>
+<button id="ch2">find()</button>
+    <div id="d4">
+    <ul>
+       <li>cse</li>
+       <li>ece</li>
+       <li>civil</li>
+       <li>mech</li>
+       <li>chem</li>
+    </ul>
+    </div>
+<script>
+$('#btn1').click(function(){
+   //var v= $('#c').parent().text();
+   //alert(v);
+   $('#child').parent().css('color','red')
+})
+//$('#c').parent().css('color','red');
+// parent()
+/*$("#btn1").click(function(){
+    $("div").removeClass("highlight");
+    $("#child").parent().addClass("highlight");
+});*/
+
+// parents()
+$("#btn2").click(function(){
+    $("div").removeClass("highlight");
+    $("#child").parents().addClass("highlight");
+});
+
+// parentsUntil()
+$("#btn3").click(function(){
+    $("div").removeClass("highlight");
+    $("#child").parentsUntil("#grandparent").addClass("highlight");
+});
+$("#ch1").click(function(){
+    $("#parent").children().addClass("highlight");
+});
+</script>
+</body>
+</html>

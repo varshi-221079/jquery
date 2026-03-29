@@ -1,0 +1,162 @@
+<html>
+<head>
+<!--
+<script src="jquery/code.jquery.com_jquery-4.0.0.min.js"></script>
+-->
+<script src="https://code.jquery.com/jquery-3.7.1.min.js"></script>
+</head>
+<body>
+<h1 id="h1">header 1</h1>
+<h2 class="h2">header 2</h2>
+<h3>header 3</h3>
+<div id="d1">
+    <p>Paragraph 1</p>
+    <span>
+        <p>Paragraph 2</p>
+    </span>
+</div>
+<div id="d2">
+    <p>Paragraph 1</p>
+    <span>
+        <p>Paragraph 2</p>
+    </span>
+</div>
+<div id="d3">
+    <p>grand father</p>
+    <span>
+        <p>father</p>
+        <span>
+            <p>child</p>
+        </span>
+    </span>
+    <p>uncle</p>
+</div>
+<div id="d4">
+<ul>
+   <li>cse</li>
+   <li>ece</li>
+   <li>civil</li>
+   <li>mech</li>
+   <li>chem</li>
+</ul>
+</div>
+<input type="text" placeholder="enter your name" id="name">
+<button onclick="showvalue()">Show</button>
+<a href="https://www.google.com">GOOGLE</a>
+<a href="https://www.youtube.com">youtube</a>
+<img id="img1" src="/home/user/Pictures/Screenshots/handrise1.png">
+<button onclick="changeimage()">click here to change the image</button>
+<br>
+<br>
+<input type="text" id="txt" disabled>
+<button onclick="enableBox()">click here to Enable</button>
+<input type="checkbox" id="chk">
+<button onclick="disableChk()">Disable</button>
+<button onclick="enableChk()">Enable</button>
+<div id="me">
+    <iframe
+   src="/home/user/Pictures/Screenshots/Screenshot from 2025-12-23 15-37-38.png">
+   <h3>join in discussion</h3>
+</iframe>
+</div>
+<button id="fadein">fadein</button>
+<button id="fadeout">fadeout</button>
+<button id="toggle">toggle</button>
+<br>
+<div style="width:120px;height:120px;background:red;" id="box"></div>
+<br>
+<button id="ml">moveleft</button>
+<button id="mr">moveright</button>
+<button id="ma">move around</button>
+<script>
+//basic selectors
+$("#h1").css('color','red')
+$(".h2").css("background-color",'yellow')
+$("h3").css('text-decoration','underline')
+$('#h1','.h2').css('font-weight','bold')
+//hierachial selectors
+//parent child (selects all child elements inside the parent)
+$("#d1").css("color", "blue");
+//$("parent > child")(selects only direct children)
+$("#d2>p").css("color", "blue");
+//$("prev + next") selects immediate next sibling
+$("#d1+p").css("color","pink")
+//$("prev ~ siblings") selects all sibling after the element
+$("$d2 ~ p").css("color","red")
+$('#d3,p').css('color','orange')
+//filter selectors
+$("ul li:first").css("color","red");
+$("ul li:last").css("color","blue");
+//$("ul li:even").css("color","black");
+//$("ul li:odd").css("color","white");
+//$("ul li:eq(2)").css("color","purple"); //index
+//$("ul li:not(:first)").css("color","black");
+//attribute selectors
+$(['name']).css("border",'10px')
+$("[href='https://www.google.com']").css('background-color','grey')
+//attributr methods
+//attr()
+function changeimage()
+{
+    $('#img1').attr('src','/home/user/Pictures/Screenshots/handrise2.png')
+}
+//removeatr()
+function enableBox(){
+    $("#txt").removeAttr("disabled");
+}
+//prop(properties like checked ,disabled,enabled)
+function disableChk(){
+    $("#chk").prop("disabled", true);
+}
+
+function enableChk(){
+    $("#chk").prop("disabled", false);
+}
+//val retriving value
+function showvalue()
+{
+    var name=$('#name').val()
+    alert(name)
+}
+//event handling methods
+//mouse events
+/*$('#me').click(function(){$(this).css("transform","scale(1.5)")})
+$('#me').dblclick(function(){$(this).css("transform","scale(0.8)")})
+$('#me').mouseenter(function(){$(this).css("transform","translateX(50px)")})
+$('#me').mouseleave(function(){$(this).css("transform","translateY(50px)")})
+$('#me').mousedown(function(){$(this).css("transform","translate(50px,50px)")})
+$('#me').mouseup(function(){$(this).css("filter","grayscale(100%)")})
+$('#me').hover(function(){$(this).css("filter","blur(5px)")})*/
+//jquery effects
+//Basic Effects
+//show(),show()
+//$('#h1').hide(5000,function(){alert("h1 is hided")})
+//$('.h2').toggle(5000,function(){alert("h2 is toggled")})
+//Fade Effects
+//fadeIn()
+$('document').ready(function(){
+$('#fadeout').click(function(){
+    $('#box').fadeout(5000,function(){
+        $('#fadeout').text("fade in  completed");
+    });
+});
+});
+//fadeOut()
+//fadeToggle()
+//fadeTo() for opacity
+$('#fadeto').click(function(){
+    $('#box').fadeto(5000,0.2,function(){
+        $('#fadeto').text("fade to completed");
+    });
+});
+//sliding effects slidedown(),slideup(),slidetoggle()
+//animation
+/*$('#ml').click(funtion(){
+    $('#box').animate({left:20px,height:150px},5000,function(){
+        alert("moved right")
+    }));
+});*/
+
+</script>
+</body>
+</html>
